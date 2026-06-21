@@ -1,0 +1,14 @@
+<app-header></app-header>
+
+<main class="main-content">
+  <app-catalog (viewProduct)="selectedProduct = $event"></app-catalog>
+</main>
+
+<app-footer></app-footer>
+
+@if (selectedProduct) {
+  <app-product-detail-modal 
+    [product]="selectedProduct" 
+    (close)="selectedProduct = null">
+  </app-product-detail-modal>
+}

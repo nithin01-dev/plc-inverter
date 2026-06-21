@@ -1,0 +1,100 @@
+<div class="catalog-page">
+  <div class="search-filter-section glass-panel">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="onSearchChange()" 
+        placeholder="Search models, brands, or specifications..." 
+        class="search-input"
+        id="searchInput"
+      />
+      @if (searchTerm) {
+        <button (click)="searchTerm = ''; onSearchChange()" class="clear-btn" title="Clear Search">&times;</button>
+      }
+    </div>
+
+    <div class="category-tabs">
+      @for (cat of categories; track cat) {
+        <button 
+          (click)="selectCategory(cat)" 
+          [class.active]="selectedCategory === cat"
+          class="tab-btn"
+          [id]="'tab-' + cat"
+        >
+          {{ cat === 'All' ? 'All Hardware' : cat + 's' }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loader-container">
+      <div class="spinner"></div>
+      <p>Retrieving technical hardware database...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-container glass-panel">
+      <span class="error-icon">⚠️</span>
+      <p>{{ error }}</p>
+      <button (click)="fetchProducts()" class="btn-glow">Retry Connection</button>
+    </div>
+  }
+
+  @if (!loading && !error) {
+    @if (products.length === 0) {
+      <div class="empty-container glass-panel animate-fade-in">
+        <span class="empty-icon">📂</span>
+        <h3>No Equipment Matches</h3>
+        <p>Try adjusting your search query or selecting a different hardware category.</p>
+        <button (click)="selectedCategory = 'All'; searchTerm = ''; fetchProducts()" class="btn-secondary">Reset Search</button>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (product of products; track product._id) {
+          <div class="product-card glass-panel animate-fade-in">
+            @if (product.featured) {
+              <span class="featured-badge">FEATURED</span>
+            }
+            <div class="card-image">
+              @if (product.imageUrl) {
+                <img [src]="product.imageUrl" [alt]="product.name" />
+              } @else {
+                <div class="img-placeholder">🌐</div>
+              }
+            </div>
+            <div class="card-content">
+              <div class="card-meta">
+                <span class="brand-tag">{{ product.brand }}</span>
+                <span class="category-tag">{{ product.category }}</span>
+              </div>
+              <h3 class="product-title">{{ product.name }}</h3>
+              <p class="model-number">Model: <code>{{ product.modelNumber }}</code></p>
+              <p class="product-desc">{{ product.description }}</p>
+              
+              <!-- Quick specs display -->
+              <div class="specs-preview">
+                @for (spec of product.specs | keyvalue; track spec.key; let i = $index) {
+                  @if (i < 3) {
+                    <div class="spec-item">
+                      <span class="spec-key">{{ spec.key }}</span>
+                      <span class="spec-value">{{ spec.value }}</span>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+            <div class="card-footer">
+              <button (click)="openProductDetail(product)" class="btn-glow w-100" [id]="'btn-view-' + product._id">
+                <span>View Specifications</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

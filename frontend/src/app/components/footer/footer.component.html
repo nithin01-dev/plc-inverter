@@ -1,0 +1,46 @@
+<footer class="main-footer glass-panel">
+  <div class="footer-container">
+    <div class="footer-section brand-section">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <h2 class="brand-name">NEXUS <span class="text-accent">POWER</span></h2>
+      </div>
+      <p class="brand-tagline">Premium solutions in industrial power automation. High-performance components for PLCs, Inverters, and HMIs.</p>
+    </div>
+
+    <div class="footer-section contact-section">
+      <h3 class="section-title">Inquiry Channels</h3>
+      <ul class="contact-list">
+        <li>
+          <a [href]="'tel:' + phoneNumber" class="footer-link">
+            <span class="icon">📞</span> {{ phoneNumber }}
+          </a>
+        </li>
+        <li>
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <span class="icon">💬</span> WhatsApp Support
+          </a>
+        </li>
+        <li>
+          <a [href]="'mailto:' + emailAddress" class="footer-link">
+            <span class="icon">✉️</span> {{ emailAddress }}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-section location-section">
+      <h3 class="section-title">Office & Hours</h3>
+      <p class="info-text">
+        <span class="icon">📍</span> {{ officeAddress }}
+      </p>
+      <p class="info-text">
+        <span class="icon">🕒</span> {{ businessHours }}
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{ currentYear }} Nexus Power Systems GmbH. Authorized equipment distributor.</p>
+  </div>
+</footer>

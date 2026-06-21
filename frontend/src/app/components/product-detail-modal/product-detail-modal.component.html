@@ -1,0 +1,51 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content glass-panel animate-modal-in" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="onClose()" title="Close Details">&times;</button>
+    
+    <div class="modal-body">
+      <div class="product-gallery">
+        @if (product.imageUrl) {
+          <img [src]="product.imageUrl" [alt]="product.name" />
+        } @else {
+          <div class="img-placeholder">🌐</div>
+        }
+      </div>
+
+      <div class="product-details">
+        <div class="meta-row">
+          <span class="brand-badge">{{ product.brand }}</span>
+          <span class="category-badge">{{ product.category }}</span>
+        </div>
+        
+        <h2 class="product-title">{{ product.name }}</h2>
+        <p class="model-number">Model: <code>{{ product.modelNumber }}</code></p>
+        
+        <p class="product-desc">{{ product.description }}</p>
+
+        <div class="specs-section">
+          <h3 class="specs-title">Technical Specifications</h3>
+          <div class="specs-table">
+            @for (spec of product.specs | keyvalue; track spec.key) {
+              <div class="spec-row">
+                <span class="spec-label">{{ spec.key }}</span>
+                <span class="spec-value">{{ spec.value }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-glow" id="modal-wa-btn">
+            <span>💬 Send WhatsApp Inquiry</span>
+          </a>
+          <a [href]="emailUrl" class="btn-secondary" id="modal-email-btn">
+            <span>✉️ Email RFQ</span>
+          </a>
+          <a [href]="'tel:' + adminPhone" class="btn-secondary" id="modal-call-btn">
+            <span>📞 Call Admin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
