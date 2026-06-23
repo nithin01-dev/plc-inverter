@@ -1,51 +1,81 @@
-<div class="modal-overlay" (click)="onClose()">
-  <div class="modal-content glass-panel animate-modal-in" (click)="$event.stopPropagation()">
-    <button class="close-btn" (click)="onClose()" title="Close Details">&times;</button>
-    
-    <div class="modal-body">
-      <div class="product-gallery">
+<!-- Single overlay wrapper — flexbox centers the dialog, click outside closes -->
+<div class="modal-overlay" (click)="onClose()" role="presentation" aria-hidden="true">
+
+  <!-- Dialog — stops click propagation so clicking inside doesn't close -->
+  <div
+    class="dialog modal-anim"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="product.name + ' details'"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header bar -->
+    <div class="dialog-header">
+      <div class="dialog-breadcrumb">
+        <span class="dialog-category">{{ product.category }}</span>
+        <span class="sep">›</span>
+        <span class="dialog-brand">{{ product.brand }}</span>
+      </div>
+      <button class="close-btn" (click)="onClose()" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Body -->
+    <div class="dialog-body">
+
+      <!-- Left: image -->
+      <div class="dialog-gallery">
         @if (product.imageUrl) {
-          <img [src]="product.imageUrl" [alt]="product.name" />
+          <img [src]="product.imageUrl" [alt]="product.name" class="dialog-img" />
         } @else {
-          <div class="img-placeholder">🌐</div>
+          <div class="img-placeholder" aria-hidden="true">📦</div>
+        }
+        @if (product.featured) {
+          <div class="featured-tag">⭐ Featured Product</div>
         }
       </div>
 
-      <div class="product-details">
-        <div class="meta-row">
-          <span class="brand-badge">{{ product.brand }}</span>
-          <span class="category-badge">{{ product.category }}</span>
+      <!-- Right: details -->
+      <div class="dialog-details">
+        <h2 class="dialog-title">{{ product.name }}</h2>
+        <div class="dialog-meta">
+          <code class="model-code">{{ product.modelNumber }}</code>
+          <button class="copy-btn" (click)="copyModelNumber()" aria-label="Copy model number">📋 Copy</button>
         </div>
-        
-        <h2 class="product-title">{{ product.name }}</h2>
-        <p class="model-number">Model: <code>{{ product.modelNumber }}</code></p>
-        
-        <p class="product-desc">{{ product.description }}</p>
+        <p class="dialog-desc">{{ product.description }}</p>
 
-        <div class="specs-section">
-          <h3 class="specs-title">Technical Specifications</h3>
-          <div class="specs-table">
+        <!-- Supplier row -->
+        <div class="supplier-row">
+          <span class="supplier-icon">🏭</span>
+          <span class="supplier-name">{{ product.brand }}</span>
+          <span class="verified">✅ Verified Supplier</span>
+        </div>
+
+        <!-- Specs table -->
+        <div class="specs-wrap">
+          <div class="specs-header">Technical Specifications</div>
+          <dl class="specs-table">
             @for (spec of product.specs | keyvalue; track spec.key) {
               <div class="spec-row">
-                <span class="spec-label">{{ spec.key }}</span>
-                <span class="spec-value">{{ spec.value }}</span>
+                <dt class="spec-key">{{ spec.key }}</dt>
+                <dd class="spec-val">{{ spec.value }}</dd>
               </div>
             }
-          </div>
+          </dl>
         </div>
 
-        <div class="contact-actions">
-          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-glow" id="modal-wa-btn">
-            <span>💬 Send WhatsApp Inquiry</span>
+        <!-- CTA buttons -->
+        <div class="dialog-cta">
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-orange cta-main">
+            💬 Send WhatsApp Inquiry
           </a>
-          <a [href]="emailUrl" class="btn-secondary" id="modal-email-btn">
-            <span>✉️ Email RFQ</span>
-          </a>
-          <a [href]="'tel:' + adminPhone" class="btn-secondary" id="modal-call-btn">
-            <span>📞 Call Admin</span>
-          </a>
+          <div class="cta-row">
+            <a [href]="emailUrl" class="btn-outline">✉️ Email RFQ</a>
+            <a [href]="'tel:' + adminPhone" class="btn-ghost">📞 Call</a>
+          </div>
+          <p class="cta-note">Response within 24 hours · Free quotation</p>
         </div>
       </div>
+
     </div>
   </div>
 </div>

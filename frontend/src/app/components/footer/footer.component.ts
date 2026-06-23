@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-footer',
@@ -9,10 +10,12 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./footer.component.css']
 })
 export class FooterComponent {
-  currentYear = new Date().getFullYear();
-  phoneNumber = '+49 89 1234 5678';
-  emailAddress = 'sales@nexuspower.de';
-  whatsappUrl = 'https://wa.me/498912345678?text=Hello,%20I%20am%20interested%20in%20your%20industrial%20power%20electronics%20products.';
-  officeAddress = 'Gewerbepark Nord 14, 80333 Munich, Germany';
-  businessHours = 'Mon - Fri: 8:00 - 17:00 CET';
+  readonly currentYear = new Date().getFullYear();
+  readonly phoneNumber = environment.contact.phone;
+  readonly emailAddress = environment.contact.email;
+  readonly officeAddress = environment.contact.officeAddress;
+  readonly businessHours = environment.contact.businessHours;
+  readonly whatsappUrl =
+    `https://wa.me/${environment.contact.whatsappNumber}?text=` +
+    encodeURIComponent('Hello, I am interested in your industrial power electronics products.');
 }

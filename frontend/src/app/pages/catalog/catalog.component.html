@@ -1,100 +1,175 @@
 <div class="catalog-page">
-  <div class="search-filter-section glass-panel">
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input 
-        type="text" 
-        [(ngModel)]="searchTerm" 
-        (input)="onSearchChange()" 
-        placeholder="Search models, brands, or specifications..." 
-        class="search-input"
-        id="searchInput"
-      />
-      @if (searchTerm) {
-        <button (click)="searchTerm = ''; onSearchChange()" class="clear-btn" title="Clear Search">&times;</button>
-      }
-    </div>
 
-    <div class="category-tabs">
-      @for (cat of categories; track cat) {
-        <button 
-          (click)="selectCategory(cat)" 
-          [class.active]="selectedCategory === cat"
-          class="tab-btn"
-          [id]="'tab-' + cat"
-        >
-          {{ cat === 'All' ? 'All Hardware' : cat + 's' }}
-        </button>
-      }
+  <!-- Search + filter bar -->
+  <div class="search-bar-wrap">
+    <div class="search-bar" role="search">
+      <div class="search-input-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange()"
+          placeholder="Search by model, brand or spec…"
+          class="search-input"
+          aria-label="Search products"
+          autocomplete="off"
+          maxlength="100"
+        />
+        @if (searchTerm) {
+          <button class="search-clear" (click)="clearSearch()" aria-label="Clear search">✕</button>
+        }
+      </div>
+      <button class="search-btn btn-orange" (click)="triggerFetch()">Search</button>
     </div>
   </div>
 
-  @if (loading) {
-    <div class="loader-container">
-      <div class="spinner"></div>
-      <p>Retrieving technical hardware database...</p>
-    </div>
-  }
+  <!-- Category tabs -->
+  <div class="filter-bar" role="tablist" aria-label="Filter by category">
+    @for (cat of categories; track cat) {
+      <button
+        class="filter-tab"
+        [class.active]="selectedCategory === cat"
+        (click)="selectCategory(cat)"
+        role="tab"
+        [attr.aria-selected]="selectedCategory === cat"
+      >
+        {{ cat === 'All' ? 'All Products' : cat + 's' }}
+      </button>
+    }
+  </div>
 
-  @if (error) {
-    <div class="error-container glass-panel">
-      <span class="error-icon">⚠️</span>
-      <p>{{ error }}</p>
-      <button (click)="fetchProducts()" class="btn-glow">Retry Connection</button>
-    </div>
-  }
+  <!-- Main layout: sidebar + results -->
+  <div class="content-wrap">
 
-  @if (!loading && !error) {
-    @if (products.length === 0) {
-      <div class="empty-container glass-panel animate-fade-in">
-        <span class="empty-icon">📂</span>
-        <h3>No Equipment Matches</h3>
-        <p>Try adjusting your search query or selecting a different hardware category.</p>
-        <button (click)="selectedCategory = 'All'; searchTerm = ''; fetchProducts()" class="btn-secondary">Reset Search</button>
-      </div>
-    } @else {
-      <div class="products-grid">
-        @for (product of products; track product._id) {
-          <div class="product-card glass-panel animate-fade-in">
-            @if (product.featured) {
-              <span class="featured-badge">FEATURED</span>
-            }
-            <div class="card-image">
-              @if (product.imageUrl) {
-                <img [src]="product.imageUrl" [alt]="product.name" />
-              } @else {
-                <div class="img-placeholder">🌐</div>
-              }
-            </div>
-            <div class="card-content">
-              <div class="card-meta">
-                <span class="brand-tag">{{ product.brand }}</span>
-                <span class="category-tag">{{ product.category }}</span>
-              </div>
-              <h3 class="product-title">{{ product.name }}</h3>
-              <p class="model-number">Model: <code>{{ product.modelNumber }}</code></p>
-              <p class="product-desc">{{ product.description }}</p>
-              
-              <!-- Quick specs display -->
-              <div class="specs-preview">
-                @for (spec of product.specs | keyvalue; track spec.key; let i = $index) {
-                  @if (i < 3) {
-                    <div class="spec-item">
-                      <span class="spec-key">{{ spec.key }}</span>
-                      <span class="spec-value">{{ spec.value }}</span>
-                    </div>
-                  }
-                }
-              </div>
-            </div>
-            <div class="card-footer">
-              <button (click)="openProductDetail(product)" class="btn-glow w-100" [id]="'btn-view-' + product._id">
-                <span>View Specifications</span>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <div class="sidebar-title">Product Category</div>
+        <ul class="sidebar-list">
+          @for (cat of categories; track cat) {
+            <li>
+              <button
+                class="sidebar-link"
+                [class.active]="selectedCategory === cat"
+                (click)="selectCategory(cat)"
+              >
+                {{ cat === 'All' ? 'All Products' : cat + 's' }}
+                @if (selectedCategory === cat) { <span class="check">✓</span> }
               </button>
-            </div>
-          </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Results pane -->
+    <div class="results-pane">
+
+      <!-- Results header -->
+      <div class="results-header">
+        @if (!loading && !error) {
+          <p class="result-count" aria-live="polite">
+            <strong>{{ totalCount }}</strong> product{{ totalCount !== 1 ? 's' : '' }} found
+            @if (searchTerm) { for <em>"{{ searchTerm }}"</em> }
+            @if (selectedCategory !== 'All') { in <em>{{ selectedCategory }}</em> }
+          </p>
         }
       </div>
-    }
-  }
+
+      <!-- Loading -->
+      @if (loading) {
+        <div class="state-box" role="status">
+          <div class="spinner"></div>
+          <p>Loading products…</p>
+        </div>
+      }
+
+      <!-- Error -->
+      @if (error && !loading) {
+        <div class="state-box error-box" role="alert">
+          <span class="state-icon">⚠️</span>
+          <p>{{ error }}</p>
+          <button class="btn-orange" (click)="triggerFetch()">Retry</button>
+        </div>
+      }
+
+      <!-- Empty -->
+      @if (!loading && !error && products.length === 0) {
+        <div class="state-box" role="status">
+          <span class="state-icon">🔎</span>
+          <h3>No results found</h3>
+          <p>Try a different keyword or category.</p>
+          <button class="btn-outline" (click)="resetFilters()">Clear Filters</button>
+        </div>
+      }
+
+      <!-- Product list -->
+      @if (!loading && !error && products.length > 0) {
+        <ul class="product-list fade-up">
+          @for (product of products; track product._id) {
+            <li class="product-card">
+
+              <!-- Image -->
+              <div class="card-img-wrap">
+                @if (product.featured) {
+                  <span class="badge-hot">HOT</span>
+                }
+                @if (product.imageUrl) {
+                  <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" class="card-img" />
+                } @else {
+                  <div class="card-img-placeholder" aria-hidden="true">📦</div>
+                }
+              </div>
+
+              <!-- Info -->
+              <div class="card-info">
+                <div class="card-category">{{ product.category }}</div>
+                <h2 class="card-title">{{ product.name }}</h2>
+                <p class="card-model">Model: <code>{{ product.modelNumber }}</code></p>
+                <p class="card-desc">{{ product.description }}</p>
+
+                <!-- Key specs strip -->
+                <div class="card-specs">
+                  @for (spec of product.specs | keyvalue; track spec.key; let i = $index) {
+                    @if (i < 4) {
+                      <span class="spec-pill">
+                        <span class="spec-k">{{ spec.key }}:</span> {{ spec.value }}
+                      </span>
+                    }
+                  }
+                </div>
+
+                <!-- Supplier row -->
+                <div class="card-supplier">
+                  <span class="supplier-name">🏭 {{ product.brand }}</span>
+                  <span class="verified-badge">✅ Verified Supplier</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="card-actions">
+                <button
+                  class="btn-orange card-btn"
+                  (click)="openProductDetail(product)"
+                  [attr.aria-label]="'View details for ' + product.name"
+                >
+                  View Details
+                </button>
+                <a
+                  [href]="getWhatsappUrl(product)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline card-btn"
+                >
+                  💬 Contact
+                </a>
+              </div>
+
+            </li>
+          }
+        </ul>
+      }
+
+    </div>
+  </div>
 </div>

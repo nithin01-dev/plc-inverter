@@ -1,23 +1,33 @@
-<header class="main-header glass-panel">
-  <div class="header-container">
-    <div class="brand">
-      <span class="brand-icon">⚡</span>
-      <h1 class="brand-name">NEXUS <span class="text-accent">POWER</span></h1>
-    </div>
-    
-    <div class="contact-info">
-      <span class="info-badge">
-        <span class="pulse-dot"></span>
-        CATALOG ONLINE
-      </span>
-      <a [href]="'tel:' + phoneNumber" class="phone-link" title="Call Admin">
-        <span class="icon">📞</span> {{ phoneNumber }}
-      </a>
-    </div>
+<header>
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">TVSD <strong>Power</strong></span>
+      </div>
 
-    <div class="header-actions">
-      <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-glow">
-        <span>💬 Instant Inquiry</span>
+      <div class="header-right">
+        <a [href]="'tel:' + phoneNumber" class="top-link">
+          📞 {{ phoneNumber }}
+        </a>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-orange">
+          💬 Get Inquiry
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category nav strip -->
+  <div class="nav-strip">
+    <div class="nav-strip-inner">
+      <span class="nav-label">Browse:</span>
+      <a href="#" class="nav-link">PLCs</a>
+      <a href="#" class="nav-link">Inverters / VFDs</a>
+      <a href="#" class="nav-link">HMI Displays</a>
+      <span class="nav-sep">|</span>
+      <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="nav-link highlight">
+        ✅ Verified Supplier
       </a>
     </div>
   </div>

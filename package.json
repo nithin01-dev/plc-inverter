@@ -1,0 +1,11 @@
+{
+  "name": "plc-inverter-root",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "generate-pdf": "node generate-pdf.js"
+  },
+  "dependencies": {
+    "pdfkit": "^0.15.2"
+  }
+}

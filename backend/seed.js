@@ -5,25 +5,6 @@ import Product from './models/Product.js';
 const seedProducts = [
   // PLCs
   {
-    name: 'SIMATIC S7-1200 CPU 1214C',
-    category: 'PLC',
-    brand: 'Siemens',
-    modelNumber: '6ES7214-1AG40-0XB0',
-    description: 'The modular SIMATIC S7-1200 controller is the core of our offering for simple but highly precise automation tasks. The CPU 1214C features compact design, integrated IOs, and robust communication via PROFINET.',
-    specs: {
-      'Digital Inputs': '14 (24V DC)',
-      'Digital Outputs': '10 (Transistor / Relay)',
-      'Analog Inputs': '2 (0-10V DC)',
-      'Analog Outputs': 'None',
-      'Work Memory': '100 KB',
-      'Supply Voltage': '24V DC / 120-230V AC',
-      'Protocols': 'PROFINET, TCP/IP, Modbus TCP',
-      'Protection Rating': 'IP20'
-    },
-    imageUrl: '/images/plc_siemens.png',
-    featured: true
-  },
-  {
     name: 'Modicon M221 Logic Controller',
     category: 'PLC',
     brand: 'Schneider Electric',

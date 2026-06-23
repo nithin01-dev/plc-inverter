@@ -1,46 +1,52 @@
-<footer class="main-footer glass-panel">
-  <div class="footer-container">
-    <div class="footer-section brand-section">
-      <div class="brand">
-        <span class="brand-icon">⚡</span>
-        <h2 class="brand-name">NEXUS <span class="text-accent">POWER</span></h2>
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-col brand-col">
+      <div class="footer-brand">
+        <span class="footer-brand-icon">⚡</span>
+        <span class="footer-brand-name">TVSD <strong>Power</strong></span>
       </div>
-      <p class="brand-tagline">Premium solutions in industrial power automation. High-performance components for PLCs, Inverters, and HMIs.</p>
+      <p class="footer-tagline">
+        Authorized distributor of industrial automation hardware — PLCs, VFD Inverters, and HMI displays from leading global brands.
+      </p>
     </div>
 
-    <div class="footer-section contact-section">
-      <h3 class="section-title">Inquiry Channels</h3>
-      <ul class="contact-list">
+    <div class="footer-col">
+      <h3 class="footer-heading">Products</h3>
+      <ul class="footer-links">
+        <li><a href="#">PLCs &amp; Controllers</a></li>
+        <li><a href="#">VFD Inverters</a></li>
+        <li><a href="#">HMI Displays</a></li>
+        <li><a href="#">All Products</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">Contact Us</h3>
+      <ul class="footer-links">
         <li>
-          <a [href]="'tel:' + phoneNumber" class="footer-link">
-            <span class="icon">📞</span> {{ phoneNumber }}
-          </a>
+          <a [href]="'tel:' + phoneNumber">📞 {{ phoneNumber }}</a>
         </li>
         <li>
-          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="footer-link">
-            <span class="icon">💬</span> WhatsApp Support
-          </a>
+          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
         </li>
         <li>
-          <a [href]="'mailto:' + emailAddress" class="footer-link">
-            <span class="icon">✉️</span> {{ emailAddress }}
-          </a>
+          <a [href]="'mailto:' + emailAddress">✉️ {{ emailAddress }}</a>
         </li>
       </ul>
     </div>
 
-    <div class="footer-section location-section">
-      <h3 class="section-title">Office & Hours</h3>
-      <p class="info-text">
-        <span class="icon">📍</span> {{ officeAddress }}
-      </p>
-      <p class="info-text">
-        <span class="icon">🕒</span> {{ businessHours }}
-      </p>
+    <div class="footer-col">
+      <h3 class="footer-heading">Office</h3>
+      <p class="footer-info">📍 {{ officeAddress }}</p>
+      <p class="footer-info">🕒 {{ businessHours }}</p>
     </div>
+
   </div>
 
   <div class="footer-bottom">
-    <p>&copy; {{ currentYear }} Nexus Power Systems GmbH. Authorized equipment distributor.</p>
+    <span>&copy; {{ currentYear }} TVS Power Systems. All rights reserved.</span>
+    <span class="footer-bottom-sep">·</span>
+    <span>Authorized Equipment Distributor</span>
   </div>
 </footer>
